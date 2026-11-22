@@ -21,7 +21,7 @@ Both use the same feed list and filters in `lib/aggregator.js`.
 | Research cyberinfrastructure | Trusted CI blog | None |
 | Higher-ed outlets | Higher Ed Dive, Inside Higher Ed, Campus Technology, EdScoop, Internet2 | Cyber |
 | Federal / science | FedScoop, Federal News Network, Science, Nature, NSF, NIST | Both |
-| Security outlets | CISA Advisories, The Record, DataBreaches.net, The Hacker News, Cybersecurity Dive, Bleeping Computer, Dark Reading, SecurityWeek | Higher-ed |
+| Security outlets | CISA Advisories, The Record, DataBreaches.net, The Hacker News, Cybersecurity Dive, Bleeping Computer, Dark Reading, SecurityWeek, DysruptionHub | Higher-ed |
 
 Filters:
 - **Cyber:** the article must contain a cybersecurity or research-security term.
