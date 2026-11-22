@@ -1,6 +1,6 @@
 # Research Security News
 
-A news aggregator for **higher-ed research cybersecurity**. It collects campus cyber incidents, research-security policy (NSPM-33, CUI/CMMC, NIST 800-171, export controls, foreign influence) and research cyberinfrastructure news from 27 sources, filters them for relevance, deduplicates them and shows them in a searchable web page.
+A news aggregator for **higher-ed research cybersecurity**. It collects campus cyber incidents, research-security policy (NSPM-33, CUI/CMMC, NIST 800-171, export controls, foreign influence) and research cyberinfrastructure news from 30 sources, filters them for relevance, deduplicates them and shows them in a searchable web page.
 
 Live site: https://ressec-news.edtechirl.com (also https://ressec.edtechirl.com and https://ressec-news.pages.dev)
 
@@ -18,7 +18,8 @@ Both use the same feed list and filters in `lib/aggregator.js`.
 | Group | Sources | Filter |
 |---|---|---|
 | Google News searches | University cyberattacks, college ransomware, research security, NSPM-33 / SECURE Center, CMMC / NIST 800-171, export controls & foreign influence, EDUCAUSE / REN-ISAC | None (scoped by query); NSPM-33 requires both |
-| Research cyberinfrastructure | Trusted CI blog | None |
+| Research cyberinfrastructure | Trusted CI blog, RRCoP (Regulated Research Community of Practice) webinars on YouTube | None |
+| EDUCAUSE | EDUCAUSE Review security articles (via Google News) | None |
 | Higher-ed outlets | Higher Ed Dive, Inside Higher Ed, Campus Technology, EdScoop, Internet2 | Cyber |
 | Federal / science | FedScoop, Federal News Network, Science, Nature, NSF, NIST | Both |
 | Security outlets | CISA Advisories, The Record, DataBreaches.net, The Hacker News, Cybersecurity Dive, Bleeping Computer, Dark Reading, SecurityWeek, DysruptionHub | Higher-ed |
@@ -28,7 +29,7 @@ Filters:
 - **Higher-ed:** the article must contain a higher-ed or research-enterprise term.
 - **Both:** the article must contain one of each.
 
-Matching is on whole words. EDUCAUSE, the Chronicle, REN-ISAC and Times Higher Ed block automated fetches or publish no feed, so they're covered by Google News searches.
+Matching is on whole words. EDUCAUSE, the Chronicle, REN-ISAC and Times Higher Ed block automated fetches or publish no feed, so they're covered by Google News searches. The RRCoP website has no feed, so its YouTube channel is used instead.
 
 To add a source, add an entry to `FEEDS` in `lib/aggregator.js`.
 
