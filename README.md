@@ -17,10 +17,11 @@ Both use the same feed list and filters in `lib/aggregator.js`.
 
 | Group | Sources | Filter |
 |---|---|---|
-| Google News searches | University cyberattacks, college ransomware, research security, NSPM-33 / SECURE Center, CMMC / NIST 800-171, export controls & foreign influence, EDUCAUSE / REN-ISAC | None (scoped by query); NSPM-33 requires both |
+| Google News searches | University cyberattacks, college ransomware, research security, NSPM-33 / SECURE Center, CMMC / NIST 800-171, export controls & foreign influence, EDUCAUSE / REN-ISAC | None (scoped by query); NSPM-33 requires both. Most have a headline check (below) |
 | Research cyberinfrastructure | Trusted CI blog, RRCoP (Regulated Research Community of Practice) webinars on YouTube | None |
-| EDUCAUSE | EDUCAUSE Review security articles (via Google News) | None |
-| Higher-ed outlets | Higher Ed Dive, Inside Higher Ed, Campus Technology, EdScoop, Internet2 | Cyber |
+| EDUCAUSE | EDUCAUSE Review security articles (via Google News) | None, security-related headline required |
+| Higher-ed outlets | Higher Ed Dive, Inside Higher Ed, EdScoop (K-12 headlines dropped), Internet2 | Cyber |
+| Ed-tech outlet | Campus Technology (mostly general industry news otherwise) | Both |
 | Federal / science | FedScoop, Federal News Network, Science, Nature, NSF, NIST | Both |
 | Security outlets | CISA Advisories, The Record, DataBreaches.net, The Hacker News, Cybersecurity Dive, Bleeping Computer, Dark Reading, SecurityWeek, DysruptionHub | Higher-ed |
 
@@ -28,6 +29,13 @@ Filters:
 - **Cyber:** the article must contain a cybersecurity or research-security term.
 - **Higher-ed:** the article must contain a higher-ed or research-enterprise term.
 - **Both:** the article must contain one of each.
+
+Some feeds also set `titleMust` / `titleNot`, checked against the headline with Google News' " - Publisher" suffix removed, because Google matches query words anywhere on the page:
+- University cyberattacks and college ransomware: the headline must name a college (a higher-ed term, "students", "campus", "semester", or an acronym like UC, SUNY, SDCCD)
+- CMMC / NIST 800-171: the headline must mention CMMC, NIST, CUI, DFARS or cyber, and hospital stories are dropped ("CMMC" is also Central Maine Medical Center)
+- Export controls: the headline must mention export controls, foreign influence/interference, research security or a university
+
+Law-firm solicitations ("Attorneys Investigate…", claim sites) and "breach of contract" stories are dropped from every source.
 
 Matching is on whole words. EDUCAUSE, the Chronicle, REN-ISAC and Times Higher Ed block automated fetches or publish no feed, so they're covered by Google News searches. The RRCoP website has no feed, so its YouTube channel is used instead.
 
