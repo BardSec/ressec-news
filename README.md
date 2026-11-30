@@ -62,8 +62,9 @@ Available at `http://localhost:30304`.
 - Pages project: `ressec-news`, production branch `main`.
 - GitHub repo secrets: `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
 - The workflow runs on push to `main`, every 30 minutes, and on manual dispatch (**Actions → Build & deploy → Run workflow**).
+- **The 30-minute timer** is the `edtechirl-news-rebuild-cron` Cloudflare Worker, which calls `workflow_dispatch` for all three news sites (code and deploy script in `BardSec/k12-cyber-news` `worker/`). GitHub's own `schedule:` is kept as a fallback; it often runs hours late.
 - Custom domains: `ressec-news.edtechirl.com` and `ressec.edtechirl.com`. Each is a proxied CNAME to `ressec-news.pages.dev` in the edtechirl.com zone, plus a custom domain on the Pages project.
-- **Keepalive:** GitHub disables scheduled workflows in public repos after 60 days with no commits. When the last commit is 25+ days old, the scheduled run pushes an empty `keepalive` commit as `github-actions[bot]`. Run the workflow by hand with **force_keepalive** to test it.
+- **Keepalive:** GitHub disables scheduled workflows in public repos after 60 days with no commits. When the last commit is 25+ days old, a scheduled or Worker-started run pushes an empty `keepalive` commit as `github-actions[bot]`. Run the workflow by hand with **force_keepalive** to test it.
 
 ## API (Docker / local server only)
 
