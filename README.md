@@ -88,7 +88,7 @@ Available at `http://localhost:30304`.
 Each build also writes `feed.xml`, an RSS 2.0 feed of the 50 newest articles, at `<site>/feed.xml`. Pages link to it from a `<link rel="alternate">` tag and from the **Subscribe** card in the sidebar.
 
 - Site name, description and URL for the feed come from `site.json`.
-- `lib/feed.js` is identical in all three news repos.
+- `lib/feed.js` is identical in all four news repos.
 - The feed exists only in the static build (`npm run build`), not in the local Express server.
 
 ## Sponsor
@@ -96,16 +96,16 @@ Each build also writes `feed.xml`, an RSS 2.0 feed of the 50 newest articles, at
 The EdTech IRL news sites are sponsored by [SoftwareStudioK12](https://softwarestudiok12.com/). Each page shows a sponsor card in the sidebar and a "Sponsored by" line in the footer, both with a disclosure that the sponsor has no say in which articles appear.
 
 - The sponsor's name, logo, link, per-site message, call to action, disclosure and `utm_source` live in the `sponsor` section of `site.json`. Edit that to change the sponsor or its message.
-- At build time, `lib/sponsor.js` (identical in all three repos) replaces the `<!-- SPONSOR_CARD -->` and `<!-- SPONSOR_FOOTER -->` placeholders in `index.html`.
+- At build time, `lib/sponsor.js` (identical in all four repos) replaces the `<!-- SPONSOR_CARD -->` and `<!-- SPONSOR_FOOTER -->` placeholders in `index.html`.
 - The local Express server serves `public/` unbuilt, so it doesn't show the sponsor block.
 - Sponsor links carry UTM tags (`utm_medium=sponsor`, `utm_campaign=edtechirl-news`, `utm_content=sidebar|footer`). Clicks show up in SoftwareStudioK12's analytics. The news sites themselves track nothing.
 - The logo is `public/brand/sponsor-softwarestudiok12.svg`, a light-only copy of the mark from softwarestudiok12.com. The original switches its lines to white in dark mode, which would vanish on these white cards.
 
 ## Branding (EdTech IRL network)
 
-This site is one of three EdTech IRL news feeds: [K12 Cyber Watch](https://news.edtechirl.com/), [HiEd Security News](https://hied-news.edtechirl.com/) and [Research Security News](https://ressec-news.edtechirl.com/). Each has the same top bar and footer linking the three sites and the [EdTech IRL blog](https://www.edtechirl.com/).
+This site is one of three EdTech IRL news feeds: [K12 Cyber Watch](https://news.edtechirl.com/), [HiEd Security News](https://hied-news.edtechirl.com/) and [Research Security News](https://ressec-news.edtechirl.com/). Each has the same top bar and footer linking the three sites and the [EdTech IRL blog](https://www.edtechirl.com/). The top bar and footer also link to a fourth site, [K12 IT Ops Newsletter](https://news.softwarestudiok12.com/) (violet `#6D28D9`, `data-site="itops"`).
 
-- `public/brand/brand.css` is **identical in all three repos**. It sets the light theme, the network bar, the footer and each site's accent colors. Edit it in one repo and copy it to the other two.
+- `public/brand/brand.css` is **identical in all four repos** (the fourth is `k12-itops-news`). It sets the light theme, the network bar, the footer and each site's accent colors. Edit it in one repo and copy it to the other three.
 - Each page picks its accent with `<html data-site="k12|hied|ressec">`. Accents: K12 blue `#1D4ED8`, HiEd teal `#0F766E`, ResSec orange `#B45309` for text with `#FF8200` for highlights. The EdTech IRL coral `#FD5353` is used only in the top bar.
 - `public/brand/` also holds the IRL badge (`edtechirl-badge-64.png`, `-180.png`, `favicon-32.png`).
 

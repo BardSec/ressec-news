@@ -3,6 +3,7 @@
      K12 Cyber Watch   news.edtechirl.com          <html data-site="k12">
      HiEd Security News   hied-news.edtechirl.com     <html data-site="hied">
      Research Security News       ressec-news.edtechirl.com   <html data-site="ressec">
+     K12 IT Ops Newsletter        news.softwarestudiok12.com  <html data-site="itops">
 
    This file is IDENTICAL in all three repos — edit it in one, copy it to
    the others. Load it after styles.css; it overrides that file's colors.
@@ -42,6 +43,12 @@ html[data-site="hied"] {
   --accent-bright: #14b8a6;
   --accent-glow:   rgba(20,184,166,.12);
   --accent-border: rgba(15,118,110,.25);
+}
+html[data-site="itops"] {
+  --accent:        #6d28d9;
+  --accent-bright: #8b5cf6;
+  --accent-glow:   rgba(139,92,246,.12);
+  --accent-border: rgba(109,40,217,.25);
 }
 html[data-site="ressec"] {
   --accent:        #b45309;
@@ -224,8 +231,8 @@ html[data-site="ressec"] {
   .network-links li:last-child { display: none; }
 }
 
-/* Phones: drop the last word of each site name in the bar ("K12 Cyber",
-   "HiEd Security", "Research Security") so the links fit on one row. */
+/* Phones: shorten each site name in the bar ("K12 Cyber", "HiEd Security",
+   "Research Security", "IT Ops") so the links fit on one row. */
 @media (max-width: 600px) {
   .nl-tail { display: none; }
 }
